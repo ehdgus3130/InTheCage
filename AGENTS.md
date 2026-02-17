@@ -39,3 +39,16 @@
   - linked issue/task,
   - test notes (automation and/or manual map coverage),
   - screenshots or short clips for UI/animation/level behavior changes.
+
+## Collaboration Workflow
+- Use branch roles to sync WSL and web work safely:
+  - `wsl/combat-rps` for local implementation and testing
+  - `web/combat-rps` for web Codex edits
+  - `feature/combat-rps-main` as the integration branch
+- Before work on any branch, run `git pull --rebase`.
+- Keep commits small and push frequently from each branch.
+- Integrate in order:
+  - merge `wsl/combat-rps` into `feature/combat-rps-main`
+  - merge `web/combat-rps` into `feature/combat-rps-main`
+  - validate build/playtest, then open PR from `feature/combat-rps-main` to `master`
+- Do not develop directly on `master`; use PR merge only.
